@@ -28,6 +28,8 @@ Note: ye simplified, self-contained version hai — asal Patrick Collins project
 forge build
 forge test -vv
 
+```
+
 ## How to Run / Test Karne Ka Tareeqa
 
 **Made by Ali Ashfaq**
