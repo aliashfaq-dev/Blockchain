@@ -26,6 +26,8 @@ ETH khud ERC-20 token nahi hai, is liye bohat se contracts (DEX, lending waghera
 forge build
 forge test -vv
 
+```
+
 ## How to Run / Test Karne Ka Tareeqa
 
 **Made by Ali Ashfaq**
