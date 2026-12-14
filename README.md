@@ -28,16 +28,46 @@ Blockchain and Smart Contract Development assignments by **Ali Ashfaq**, built w
 20. [Assignment 20 Chainlink CCIP Bridge](<Assignment 20 Chainlink CCIP Bridge/README.md>)
 21. [Assignment 21 Custom Cross Chain Bridge](<Assignment 21 Custom Cross Chain Bridge/README.md>)
 
-## How to Run
+## How to Run / Test Karne Ka Tareeqa
 
-Har assignment apne folder mein ek alag Foundry project hai (Assignment 1 theory hai). Kisi bhi assignment ko chalane ke liye:
+**Made by Ali Ashfaq**
+
+Koi bhi ye repo clone karke saare assignments khud test kar sakta hai ke code asal mein chal raha hai ya nahi.
+
+### Step 0 — Foundry install karo (sirf pehli dafa)
 
 ```bash
-cd "<assignment folder>"
+curl -L https://foundry.paradigm.xyz | bash
+foundryup
+forge --version
+```
+
+### Step 1 — Repo clone karo
+
+```bash
+git clone https://github.com/aliashfaq-dev/Blockchain.git
+cd Blockchain
+```
+
+### Step 2 — Saare assignments ek saath test karo
+
+```bash
+bash test-all.sh
+```
+
+Ye script har assignment mein ja kar (jahan zaroorat ho wahan `forge-std` dependency install karke) `forge test` chalati hai aur akhir mein summary deti hai. **Expected result:** 20 code assignments pass, kul **104 tests passed, 0 failed** (Assignment 1 theory hai, woh skip ho jayega). ✅
+
+### Step 3 — Sirf ek assignment test karo
+
+Har assignment apne folder mein ek alag Foundry project hai:
+
+```bash
+cd "Assignment 4 Ali Token (ERC-20)"
+forge install --no-git foundry-rs/forge-std   # sirf Assignment 2-8 ke liye, pehli dafa
 forge build
 forge test -vv
 ```
 
-Deploy karne ki mukammal instructions har assignment ke apne `README.md` mein di gayi hain.
+Har assignment ke apne `README.md` mein usay chalane, test karne aur deploy karne ki mukammal step-by-step instructions di gayi hain.
 
 **Made by Ali Ashfaq**

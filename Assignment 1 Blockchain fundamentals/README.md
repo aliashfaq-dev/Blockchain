@@ -203,6 +203,16 @@ References
  2. Bitcoin.org — How Bitcoin Works.
  3. Ethereum.org — Introduction to Ethereum and Smart Contracts.
 
-## How to Run
+## How to Run / Parhne Ka Tareeqa
 
-Ye ek theory assignment hai, is mein koi code nahi hai. Sirf is README ko parhna hai — Bitcoin payment ka safar, nodes ki checking, miners ka kaam, aur Ethereum ke smart contracts samjhaye gaye hain.
+**Made by Ali Ashfaq**
+
+Ye ek theory assignment hai, is mein code ya test nahi hai. Clone karke sirf ye README parhna hai:
+
+```bash
+git clone https://github.com/aliashfaq-dev/Blockchain.git
+cd Blockchain
+cd "Assignment 1 Blockchain fundamentals"
+```
+
+Phir is folder ki `README.md` kholo — Bitcoin payment ka safar, nodes ki checking, miners ka kaam, aur Ethereum ke smart contracts samjhaye gaye hain.

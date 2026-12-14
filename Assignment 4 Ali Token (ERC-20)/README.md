@@ -81,22 +81,84 @@ forge test -vv
 5 passed; 0 failed
 ```
 
-## How to Run
+## How to Run / Test Karne Ka Tareeqa
 
 **Made by Ali Ashfaq**
 
-Pehle [Foundry](https://book.getfoundry.sh/getting-started/installation) install karo, phir is assignment ke folder mein jao:
+Koi bhi is assignment ko clone karke khud test kar sakta hai ke code asal mein chal raha hai ya nahi. Neeche saare steps diye hain.
+
+### Step 0 — Foundry install karo (sirf pehli dafa)
+
+Agar computer par Foundry nahi hai to pehle install karo (macOS/Linux; Windows par Git Bash ya WSL use karo):
 
 ```bash
+curl -L https://foundry.paradigm.xyz | bash
+foundryup
+forge --version
+```
+
+`forge --version` par version nazar aaye to Foundry tayyar hai.
+
+### Step 1 — Repo clone karo
+
+```bash
+git clone https://github.com/aliashfaq-dev/Blockchain.git
+cd Blockchain
 cd "Assignment 4 Ali Token (ERC-20)"
+```
+
+### Step 2 — Dependency install karo (sirf pehli dafa)
+
+Is assignment ke tests `forge-std` library use karte hain, jo repo mein shamil nahi hai. Ek dafa ye command chalao:
+
+```bash
+forge install --no-git foundry-rs/forge-std
+```
+
+### Step 3 — Build karo
+
+```bash
 forge build
+```
+
+Sab theek ho to `Compiler run successful` aayega.
+
+### Step 4 — Tests chalao
+
+```bash
 forge test -vv
 ```
 
-### Deploy (Sepolia testnet)
+**Expected result:** `5 tests passed, 0 failed` — agar ye aaye to samjho assignment bilkul sahi chal raha hai. ✅
+
+Sirf ek test chalana ho to:
+
+```bash
+forge test --match-test testInitialSupply -vv
+```
+
+### Step 5 — Deploy karo (optional)
+
+Pehle local blockchain par try karo. Ek terminal mein Anvil chalao:
+
+```bash
+anvil
+```
+
+Dusre terminal mein (isi folder se) deploy script chalao, Anvil ki di hui test private key use karke:
+
+```bash
+forge script script/DeployAliToken.s.sol --rpc-url http://127.0.0.1:8545 --private-key <anvil-test-private-key> --broadcast
+```
+
+Sepolia testnet par deploy karna ho to apna RPC URL aur testnet private key do:
 
 ```bash
 forge script script/DeployAliToken.s.sol --rpc-url $SEPOLIA_RPC_URL --private-key $PRIVATE_KEY --broadcast
 ```
 
-Local test ke liye pehle ek terminal mein `anvil` chalao, phir `--rpc-url http://127.0.0.1:8545` aur Anvil ki test private key use karo.
+### Agar masla aaye
+
+- `forge: command not found` — Foundry install nahi hua ya terminal restart nahi kiya. Step 0 dobara karo aur naya terminal kholo.
+- `Source "forge-std/Test.sol" not found` — Step 2 wali dependency install nahi hui, woh command dobara chalao.
+- Pehli dafa `forge build` par Solidity compiler download hota hai, is liye internet chahiye aur thora waqt lag sakta hai.
